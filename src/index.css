@@ -140,3 +140,39 @@
 .animate-soft-ping {
   animation: soft-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
+
+@keyframes staple-arc-enter {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.45);
+  }
+  52% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.06);
+  }
+  68% {
+    transform: translate(calc(-50% + var(--tx) - 2.5px), calc(-50% + var(--ty) + 1.5px)) rotate(-3.5deg) scale(1);
+  }
+  80% {
+    transform: translate(calc(-50% + var(--tx) + 2.5px), calc(-50% + var(--ty) - 1.5px)) rotate(3deg) scale(1);
+  }
+  91% {
+    transform: translate(calc(-50% + var(--tx) - 1px), calc(-50% + var(--ty) + 0.5px)) rotate(-1deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) rotate(0deg) scale(1);
+  }
+}
+
+.animate-staple-arc {
+  animation: staple-arc-enter 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-staple-arc {
+    animation: none;
+    opacity: 1;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty)));
+  }
+}

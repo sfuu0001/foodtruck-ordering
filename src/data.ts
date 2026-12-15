@@ -143,22 +143,28 @@ export const SOLD_OUT = [
   { id: "sold-drink", name: "冰镇特调", price: 7, image: "/dishes/sold-drink.jpg" },
 ]
 
-export type StampGroup = { id: string; label: string; count: number }
+export type StampGroup = {
+  id: string
+  dishId: string
+  label: string
+  count: number
+  daysLeft: number
+}
 
 export const STAMP_SLIDES: StampGroup[][] = [
   [
-    { id: "a1", label: "1/4", count: 1 },
-    { id: "a2", label: "5/7", count: 5 },
-    { id: "a3", label: "1/9", count: 1 },
-    { id: "a4", label: "3/7", count: 3 },
-    { id: "a5", label: "4/9", count: 4 },
+    { id: "a1", dishId: "noodles", label: "1/4", count: 1, daysLeft: 18 },
+    { id: "a2", dishId: "banchuan", label: "5/7", count: 5, daysLeft: 24 },
+    { id: "a3", dishId: "hotpot", label: "1/9", count: 1, daysLeft: 28 },
+    { id: "a4", dishId: "bbq", label: "3/7", count: 3, daysLeft: 15 },
+    { id: "a5", dishId: "drink", label: "4/9", count: 4, daysLeft: 21 },
   ],
   [
-    { id: "b1", label: "2/4", count: 2 },
-    { id: "b2", label: "6/7", count: 6 },
-    { id: "b3", label: "2/9", count: 2 },
-    { id: "b4", label: "4/7", count: 4 },
-    { id: "b5", label: "5/9", count: 5 },
+    { id: "b1", dishId: "rice", label: "2/4", count: 2, daysLeft: 19 },
+    { id: "b2", dishId: "snack", label: "6/7", count: 6, daysLeft: 11 },
+    { id: "b3", dishId: "braised", label: "2/9", count: 2, daysLeft: 26 },
+    { id: "b4", dishId: "salad", label: "4/7", count: 4, daysLeft: 14 },
+    { id: "b5", dishId: "dessert", label: "5/9", count: 5, daysLeft: 22 },
   ],
 ]
 

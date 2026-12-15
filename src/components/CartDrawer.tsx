@@ -22,7 +22,12 @@ import {
 import { Separator } from "@/components/ui/separator"
 import type { Dish } from "@/data"
 
-export type CartLine = { dish: Dish; qty: number }
+export type CartLine = {
+  dish: Dish
+  qty: number
+  extraPrice?: number
+  note?: string
+}
 
 type Props = {
   open: boolean
@@ -30,6 +35,8 @@ type Props = {
   lines: CartLine[]
   totalQty: number
   totalPrice: number
+  tableCode?: string
+  diners?: number
   onQty: (id: string, qty: number) => void
   onCheckout: () => void
 }
@@ -40,6 +47,8 @@ export function CartDrawer({
   lines,
   totalQty,
   totalPrice,
+  tableCode = "A1",
+  diners = 2,
   onQty,
   onCheckout,
 }: Props) {
@@ -51,7 +60,7 @@ export function CartDrawer({
             购物车
           </DrawerTitle>
           <DrawerDescription className="text-xs text-[#666666]">
-            桌号 A1 · 2 人 · 现点现做
+            桌号 {tableCode} · {diners} 人 · 现点现做
           </DrawerDescription>
         </DrawerHeader>
 
@@ -67,27 +76,29 @@ export function CartDrawer({
           <>
             <div className="max-h-[44vh] overflow-y-auto px-5">
               <ItemGroup className="gap-0">
-                {lines.map((line, index) => (
-                  <div key={line.dish.id}>
-                    <Item className="flex-nowrap gap-3 px-0 py-3">
-                      <ItemMedia className="size-14 shrink-0 overflow-hidden rounded-[14px] ring-1 ring-black/5">
-                        <img
-                          src={line.dish.image}
-                          alt={line.dish.name}
-                          className="size-full object-cover"
-                        />
-                      </ItemMedia>
-                      <ItemContent className="min-w-0 gap-1">
-                        <ItemTitle className="truncate text-[13.5px] font-semibold text-[#141414]">
-                          {line.dish.name}
-                        </ItemTitle>
-                        <ItemDescription className="text-xs text-[#888888]">
-                          ¥{line.dish.price} · {line.dish.label}
-                        </ItemDescription>
-                        <span className="text-[13px] font-semibold tabular-nums text-[#141414]">
-                          ¥{line.dish.price * line.qty}
-                        </span>
-                      </ItemContent>
+                {lines.map((line, index) => {
+                  const unitPrice = line.dish.price + (line.extraPrice ?? 0)
+                  return (
+                    <div key={line.dish.id}>
+                      <Item className="flex-nowrap gap-3 px-0 py-3">
+                        <ItemMedia className="size-14 shrink-0 overflow-hidden rounded-[14px] ring-1 ring-black/5">
+                          <img
+                            src={line.dish.image}
+                            alt={line.dish.name}
+                            className="size-full object-cover"
+                          />
+                        </ItemMedia>
+                        <ItemContent className="min-w-0 gap-1">
+                          <ItemTitle className="truncate text-[13.5px] font-semibold text-[#141414]">
+                            {line.dish.name}
+                          </ItemTitle>
+                          <ItemDescription className="truncate text-xs text-[#888888]">
+                            ¥{unitPrice} · {line.note || line.dish.label}
+                          </ItemDescription>
+                          <span className="text-[13px] font-semibold tabular-nums text-[#141414]">
+                            ¥{unitPrice * line.qty}
+                          </span>
+                        </ItemContent>
                       <ItemActions className="shrink-0">
                         <ButtonGroup className="rounded-full border border-[#E6E6E6] bg-white p-0.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(20,20,20,0.05)]">
                           <Button
@@ -116,7 +127,8 @@ export function CartDrawer({
                     </Item>
                     {index < lines.length - 1 && <Separator className="bg-[#F0F0F0]" />}
                   </div>
-                ))}
+                  )
+                })}
               </ItemGroup>
             </div>
 
@@ -128,10 +140,10 @@ export function CartDrawer({
                 </span>
               </div>
               <Button size="lg" className="h-12 w-full text-[15px]" onClick={onCheckout}>
-                去结算 · 取餐号 A1
+                去结算 · 取餐号 {tableCode}
               </Button>
               <p className="text-center text-[11px] leading-4 text-[#888888]">
-                下单后约 12 分钟出餐，请到取餐口凭 A1 取餐
+                下单后约 12 分钟出餐，请到取餐口凭 {tableCode} 取餐
               </p>
             </DrawerFooter>
           </>
